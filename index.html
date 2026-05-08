@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vertex Persona | Ashitosh Shirke</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    background:#050816;
+    color:white;
+}
+
+/* ================= BACKGROUND ================= */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at 10% 20%, rgba(255,0,128,0.25), transparent 25%),
+    radial-gradient(circle at 90% 30%, rgba(0,255,255,0.18), transparent 25%),
+    radial-gradient(circle at 50% 90%, rgba(140,0,255,0.25), transparent 30%);
+    z-index:-3;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity:0.08;
+    z-index:-2;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    padding:22px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    backdrop-filter:blur(18px);
+    background:rgba(0,0,0,0.25);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+    font-size:30px;
+    font-family:'Orbitron',sans-serif;
+    font-weight:900;
+    letter-spacing:2px;
+    background:linear-gradient(to right,#ff00c8,#00ffe5);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 20px rgba(255,0,200,0.5);
+}
+
+nav ul{
+    display:flex;
+    gap:35px;
+    list-style:none;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.4s;
+    position:relative;
+}
+
+nav ul li a::after{
+    content:'';
+    position:absolute;
+    width:0%;
+    height:2px;
+    left:0;
+    bottom:-6px;
+    background:linear-gradient(to right,#ff00c8,#00ffe5);
+    transition:0.4s;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+nav ul li a:hover{
+    color:#00ffe5;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:140px 10%;
+    position:relative;
+}
+
+.glow-circle{
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:linear-gradient(45deg,#ff00c8,#6f00ff,#00ffe5);
+    filter:blur(150px);
+    opacity:0.2;
+    border-radius:50%;
+    animation:float 8s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-30px);}
+    100%{transform:translateY(0px);}
+}
+
+.hero h1{
+    font-size:95px;
+    font-family:'Orbitron',sans-serif;
+    line-height:1.1;
+    font-weight:900;
+    background:linear-gradient(to right,#ffffff,#ff00c8,#00ffe5);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:
+    0 0 30px rgba(255,255,255,0.2),
+    0 0 60px rgba(255,0,200,0.2);
+    animation:slideDown 1.8s ease;
+}
+
+.hero h2{
+    margin-top:25px;
+    font-size:34px;
+    color:#00ffe5;
+    letter-spacing:3px;
+    animation:slideLeft 2s ease;
+}
+
+.hero p{
+    margin-top:35px;
+    max-width:850px;
+    line-height:2;
+    color:#d8d8d8;
+    font-size:18px;
+    animation:fadeIn 3s ease;
+}
+
+/* ================= BUTTONS ================= */
+
+.hero-buttons{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:45px;
+}
+
+.btn{
+    position:relative;
+    padding:16px 40px;
+    border:none;
+    border-radius:60px;
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    letter-spacing:1px;
+    overflow:hidden;
+    transition:0.5s;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    box-shadow:
+    0 0 20px rgba(255,0,200,0.25),
+    0 0 40px rgba(0,255,229,0.1);
+}
+
+.btn::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);
+    transition:0.7s;
+}
+
+.btn:hover::before{
+    left:100%;
+}
+
+.btn:hover{
+    transform:translateY(-8px) scale(1.05);
+    box-shadow:
+    0 0 30px rgba(255,0,200,0.45),
+    0 0 60px rgba(0,255,229,0.25);
+}
+
+/* ================= FLOATING TEXT ================= */
+
+.floating-text{
+    position:absolute;
+    font-size:120px;
+    font-family:'Orbitron',sans-serif;
+    opacity:0.03;
+    white-space:nowrap;
+    animation:moveText 22s linear infinite;
+}
+
+@keyframes moveText{
+    from{transform:translateX(-100%);}
+    to{transform:translateX(100%);}
+}
+
+/* ================= SECTION ================= */
+
+section{
+    padding:120px 10%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:58px;
+    margin-bottom:70px;
+    font-family:'Orbitron',sans-serif;
+    background:linear-gradient(to right,#ff00c8,#00ffe5);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* ================= GLASS BOX ================= */
+
+.glass-box{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    border-radius:35px;
+    padding:45px;
+    box-shadow:0 0 40px rgba(255,255,255,0.05);
+}
+
+.about-text{
+    font-size:19px;
+    line-height:2;
+    color:#d9d9d9;
+}
+
+/* ================= CARDS ================= */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.card{
+    padding:40px 30px;
+    border-radius:30px;
+    text-align:center;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    transition:0.5s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    width:150%;
+    height:150%;
+    background:linear-gradient(45deg,#ff00c8,#00ffe5,transparent);
+    top:-120%;
+    left:-120%;
+    transition:0.8s;
+    opacity:0.15;
+}
+
+.card:hover::before{
+    top:-30%;
+    left:-30%;
+}
+
+.card:hover{
+    transform:translateY(-15px) scale(1.03);
+    box-shadow:
+    0 0 25px rgba(255,0,200,0.3),
+    0 0 50px rgba(0,255,229,0.15);
+}
+
+.card h3{
+    font-size:24px;
+    margin-bottom:20px;
+    color:#00ffe5;
+}
+
+.card p{
+    color:#d9d9d9;
+    line-height:1.8;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-card{
+    padding:45px 30px;
+}
+
+.contact-card h2{
+    margin-bottom:20px;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#aaa;
+    border-top:1px solid rgba(255,255,255,0.08);
+    margin-top:60px;
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes slideDown{
+    from{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+@keyframes slideLeft{
+    from{
+        transform:translateX(-100px);
+        opacity:0;
+    }
+    to{
+        transform:translateX(0);
+        opacity:1;
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:52px;
+}
+
+.hero h2{
+    font-size:24px;
+}
+
+.section-title{
+    font-size:38px;
+}
+
+nav{
+    flex-direction:column;
+    gap:15px;
+}
+
+nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:18px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">VERTEX PERSONA</div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#work">Work</a></li>
+<li><a href="#socials">Profiles</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="glow-circle"></div>
+
+<div class="floating-text">
+3D CHARACTER ARTIST • DIGITAL CREATOR • MODELER
+</div>
+
+<h1>ASHITOSH<br>SHIRKE</h1>
+
+<h2>3D CHARACTER ARTIST & MODELER</h2>
+
+<p>
+Transforming imagination into cinematic digital reality through high-end 3D artistry, sculpting, character creation, and immersive visual storytelling. 
+Every model is crafted with emotion, precision, and futuristic aesthetics that leave a lasting impression.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#socials" class="btn">
+EXPLORE PORTFOLIO
+</a>
+
+<a href="#contact" class="btn">
+GET IN TOUCH
+</a>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h1 class="section-title">
+ABOUT THE ARTIST
+</h1>
+
+<div class="glass-box">
+
+<p class="about-text">
+
+I am Ashitosh Shirke, professionally known as <b>Vertex Persona</b>. I am passionate about creating cinematic 3D characters, immersive digital worlds, and visually powerful artworks that connect creativity with storytelling.
+
+My journey in 3D art is driven by imagination, futuristic aesthetics, sculpting, texturing, lighting, and realistic detailing. I love transforming ideas into high-quality digital experiences that feel alive and emotionally engaging.
+
+Every project I create reflects my dedication to innovation, artistic perfection, and modern visual storytelling through advanced 3D artistry.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- WORK -->
+
+<section id="work">
+
+<h1 class="section-title">
+CREATIVE EXPERTISE
+</h1>
+
+<div class="grid">
+
+<div class="card">
+<h3>3D Character Modeling</h3>
+<p>
+Detailed stylized and realistic character creation with modern artistic workflow.
+</p>
+</div>
+
+<div class="card">
+<h3>Digital Sculpting</h3>
+<p>
+Creating cinematic facial details, body anatomy, and realistic digital sculptures.
+</p>
+</div>
+
+<div class="card">
+<h3>Cinematic Rendering</h3>
+<p>
+High-quality renders with dramatic lighting and immersive visual storytelling.
+</p>
+</div>
+
+<div class="card">
+<h3>Texturing & Lighting</h3>
+<p>
+Professional texturing, materials, shadows, and realistic environmental lighting.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SOCIALS -->
+
+<section id="socials">
+
+<h1 class="section-title">
+SOCIAL PROFILES
+</h1>
+
+<div class="grid">
+
+<div class="card">
+<h3>Instagram</h3>
+<p>
+@vertexpersonabyashitosh
+</p>
+<br>
+<a href="https://www.instagram.com/vertexpersonabyashitosh" target="_blank" class="btn">
+OPEN INSTAGRAM
+</a>
+</div>
+
+<div class="card">
+<h3>Facebook</h3>
+<p>
+Vertex Persona By Ashitosh
+</p>
+<br>
+<a href="https://www.facebook.com/" target="_blank" class="btn">
+OPEN FACEBOOK
+</a>
+</div>
+
+<div class="card">
+<h3>ArtStation</h3>
+<p>
+Professional 3D Portfolio Showcase
+</p>
+<br>
+<a href="https://www.artstation.com/ashitosh0608" target="_blank" class="btn">
+VIEW PORTFOLIO
+</a>
+</div>
+
+<div class="card">
+<h3>LinkedIn</h3>
+<p>
+Professional Network & Career Profile
+</p>
+<br>
+<a href="https://www.linkedin.com/in/ashitosh-shirke-931042259/" target="_blank" class="btn">
+OPEN LINKEDIN
+</a>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h1 class="section-title">
+GET IN TOUCH
+</h1>
+
+<div class="grid">
+
+<div class="card contact-card">
+
+<h2>📞 CALL</h2>
+
+<p>
+Directly connect for collaborations, projects, and opportunities.
+</p>
+
+<br>
+
+<a href="tel:9373753090" class="btn">
+CALL NOW
+</a>
+
+</div>
+
+<div class="card contact-card">
+
+<h2>💬 WHATSAPP</h2>
+
+<p>
+Send quick messages regarding work inquiries and freelance projects.
+</p>
+
+<br>
+
+<a href="https://wa.me/919373753090" target="_blank" class="btn">
+SEND MESSAGE
+</a>
+
+</div>
+
+<div class="card contact-card">
+
+<h2>📧 GMAIL</h2>
+
+<p>
+Professional communication for business, collaborations, and hiring.
+</p>
+
+<br>
+
+<a href="mailto:ashitoshshrke0@gmail.com" class="btn">
+SEND EMAIL
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 VERTEX PERSONA • Designed with futuristic creativity ✨
+
+</footer>
+
+</body>
+</html>
